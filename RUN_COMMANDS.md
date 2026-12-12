@@ -1,6 +1,6 @@
 # CSE315 / CSC413 - Quick Run & Git Commands Guide
 
-Use this file to quickly copy and run any problem during practice or viva.
+Use this file to quickly copy and run any problem during practice .
 Always start from the main project folder before running a problem.
 
 ---
