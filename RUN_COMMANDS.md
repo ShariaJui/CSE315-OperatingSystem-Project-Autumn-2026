@@ -41,11 +41,21 @@ cd Optional_Problem_B_Distributed_Monitor\src
 javac *.java
 java TelemetryServer
 ```
+*For demo:*
+```powershell
+cd Optional_Problem_B_Distributed_Monitor
+.\run_server.bat
+```
 
 **Terminal 2 (Click `+` in VS Code Terminal to open a separate terminal for Client):**
 ```powershell
 cd Optional_Problem_B_Distributed_Monitor\src
 java TelemetryClient
+```
+*For demo:*
+```powershell
+cd Optional_Problem_B_Distributed_Monitor
+.\run_client.bat
 ```
 - **Stop both:** Press `Ctrl + C` in both terminals.
 - **Return to main folder:**
@@ -67,7 +77,7 @@ cd ~/CSE315-OperatingSystem-Project-Autumn-2026
 ### 1. Mandatory Problem A — Parallel Prime Counter (Same Terminal)
 ```bash
 cd Mandatory_Problem_A_Prime_Counter
-make
+make clean && make
 ./prime_counter
 ```
 - **Sample Inputs:** `100000` (Enter) -> `4` (Enter) -> `1` (Enter)
@@ -80,7 +90,7 @@ cd ..
 ### 2. Mandatory Problem C — Multi-Threaded Matrix Convolution (Same Terminal)
 ```bash
 cd Mandatory_Problem_C_Matrix_Convolution
-make
+make clean && make
 ./edge_detect
 cd ..
 ```
@@ -89,7 +99,7 @@ cd ..
 ### 3. Optional Problem A — Linux Kernel `/proc/os_stats` Module (Same Terminal)
 ```bash
 cd Optional_Problem_A_Proc_Inspector
-make
+make clean && make
 sudo insmod proc_inspector.ko
 cat /proc/os_stats
 sudo rmmod proc_inspector
