@@ -12,3 +12,5 @@
 - `Mandatory_Problem_E_Realtime_Scheduler/` - Real-Time RM/EDF Scheduler with Polling Server (Python 3)
 - `Optional_Problem_A_Proc_Inspector/` - Linux Kernel `/proc/os_stats` Process Inspector Module (C / Linux)
 - `Optional_Problem_B_Distributed_Monitor/` - Distributed Client-Server OS Resource Monitor (Java RMI)
+- `Optional_Problem_C_Win_Kernel_Driver/` - Windows Kernel-Mode Process Creation Watcher Driver (C / WDK on Windows VM)
+- `Optional_Problem_D_Hybrid_HPC/` - Hybrid Heterogeneous Cluster Computing (P-Cores vs. E-Cores with MPI + OpenMP on Linux)

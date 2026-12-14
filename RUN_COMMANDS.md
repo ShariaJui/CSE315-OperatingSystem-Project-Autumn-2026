@@ -63,6 +63,17 @@ cd Optional_Problem_B_Distributed_Monitor
 cd ..\..
 ```
 
+### 5. Optional Problem C — Windows Kernel-Mode Process Watcher Driver (Windows VM ONLY!)
+- **Prerequisite:** Build `proc_watch.c` with Visual Studio + WDK to produce `proc_watch.sys`, boot the Windows VM with **F7 (Disable Driver Signature Enforcement)**, and open **Sysinternals DebugView (Admin)** with **Capture Kernel** + **Enable Verbose Kernel Output**.
+- **Run in Administrator Command Prompt (inside `Optional_Problem_C_Win_Kernel_Driver`):**
+```bat
+register_driver.bat
+```
+- Launch and close Notepad/Calculator to observe `PROCESS CREATED` and `PROCESS EXITED` logs in DebugView, then unload cleanly:
+```bat
+unload_driver.bat
+```
+
 ---
 
 ## PART 2: Ubuntu Linux Commands (Run in VMware Ubuntu Terminal)
@@ -107,6 +118,27 @@ sudo dmesg | tail -n 5
 cd ..
 ```
 - **Expected Output:** Live process stats (`Total Active Processes`, `TASK_RUNNING`, `Sleeping`, `Total User VM Pages`) and 3 kernel log lines in `dmesg`.
+
+
+### 4. Optional Problem D — Hybrid Heterogeneous Cluster Computing (MPI + OpenMP)
+- **One-time install on Ubuntu (if not already installed):**
+```bash
+sudo apt update && sudo apt install -y openmpi-bin libopenmpi-dev hwloc htop
+```
+- **Inspect CPU Topology:**
+```bash
+lscpu -e
+```
+- **Compile & Run Symmetric (50/50) and Asymmetric (70/30):**
+```bash
+cd Optional_Problem_D_Hybrid_HPC
+make clean && make
+chmod +x run_symmetric.sh run_asymmetric.sh
+./run_symmetric.sh
+./run_asymmetric.sh
+cd ..
+```
+- **Live Core Affinity Demo (Optional 2nd Ubuntu Terminal via `Ctrl + Alt + T`):** Run `htop` while `./run_asymmetric.sh` is running in Terminal 1.
 
 ---
 
